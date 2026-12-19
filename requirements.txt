@@ -1,0 +1,8 @@
+Flask>=3.0
+python-dotenv>=1.0
+SQLAlchemy>=2.0
+oracledb>=2.0
+mercadopago>=2.2
+requests>=2.31    # asistente con IA (chat flotante)
+tzdata
+gunicorn   # solo si lo despliegas (p. ej. Render): gunicorn app:app
