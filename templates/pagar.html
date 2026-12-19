@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Pagar · Reserva #{{ r['ID'] }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-box" style="max-width:500px;">
+    <span class="badge">Pago pendiente</span>
+    <h1 style="margin:12px 0 8px; font-size:1.5rem;">Paga para confirmar tu hora</h1>
+    <div class="summary-box">
+      <div><strong>Servicio:</strong> {{ r['SERVICIO'] }}</div>
+      <div><strong>Barbero:</strong> {{ r['BARBERO'] }}</div>
+      <div><strong>Fecha:</strong> {{ r['FECHA_TXT'] }}</div>
+      <div><strong>Hora:</strong> {{ r['HORA'] }} - {{ r['HORA_TERMINO'] }} hrs</div>
+      <div style="font-size:1.15rem; margin-top:6px;"><strong>Total:</strong> <span class="price-tag">{{ r['MONTO'] | clp }}</span></div>
+    </div>
+    {% if r['VENCE_TXT'] %}
+      <div class="hint-box" style="margin:0 0 14px;">
+        <strong>Tu hora aún no está confirmada.</strong> Se confirma solo cuando el pago sea aprobado.
+        Mientras pagas la mantenemos apartada hasta las {{ r['VENCE_TXT'] }}; si no se paga a tiempo, se libera automáticamente.
+      </div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('iniciar_pago', reserva_id=r['ID']) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-primary btn-block">Pagar y confirmar mi hora</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

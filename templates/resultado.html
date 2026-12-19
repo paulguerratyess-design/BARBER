@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Estado · Reserva #{{ r['ID'] }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-box" style="max-width:500px; text-align:center;">
+    <span class="badge {% if resultado == 'confirmada' %}badge-ok{% elif resultado in ('cancelada', 'vencida', 'rechazado') %}badge-off{% endif %}">{{ info[0] }}</span>
+    <h1 style="margin:14px 0 8px; font-size:1.6rem;">{{ info[1] }}</h1>
+    <p class="card-desc">
+      {{ r['SERVICIO'] }} con {{ r['BARBERO'] }}<br>
+      {{ r['FECHA_TXT'] }} · {{ r['HORA'] }} - {{ r['HORA_TERMINO'] }} hrs
+    </p>
+    <p class="card-desc">{{ info[2] }}</p>
+    {% if resultado == 'confirmada' %}
+      <p class="card-desc">El comprobante se envía a {{ r['CLIENTE_CORREO'] }}. Revisa también la carpeta de spam.</p>
+    {% endif %}
+    <div class="btn-row" style="margin-top:22px; justify-content:center;">
+      {% if resultado in ('rechazado', 'sin_pago') %}
+        <a href="{{ url_for('pagar', reserva_id=r['ID']) }}" class="btn btn-primary">Reintentar pago</a>
+      {% endif %}
+      <a href="{{ url_for('mis_reservas') }}" class="btn {% if resultado in ('rechazado', 'sin_pago') %}btn-outline{% else %}btn-primary{% endif %}">Mis reservas</a>
+      <a href="{{ url_for('home') }}" class="btn btn-outline">Inicio</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
